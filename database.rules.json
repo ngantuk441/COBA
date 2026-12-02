@@ -1,0 +1,48 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "users": {
+      ".read": "root.child('users/'+auth.uid+'/role').val()==='admin'",
+      "$uid": {
+        ".read": "auth!=null && auth.uid===$uid",
+        ".write": "auth!=null && (root.child('users/'+auth.uid+'/role').val()==='admin' || (auth.uid===$uid && ((!data.exists() && newData.child('role').val().matches(/^(pengguna|mitra)$/)) || (data.exists() && newData.child('role').val()===data.child('role').val()))))"
+      }
+    },
+    "smartCanting": {
+      "latest": {
+        ".read": "auth!=null",
+        ".write": "auth!=null && (root.child('users/'+auth.uid+'/role').val()==='device' || root.child('users/'+auth.uid+'/role').val()==='admin')"
+      },
+      "history": {
+        ".read": "auth!=null",
+        ".indexOn": [
+          "timestamp"
+        ],
+        ".write": "auth!=null && (root.child('users/'+auth.uid+'/role').val()==='device' || root.child('users/'+auth.uid+'/role').val()==='admin')"
+      },
+      "config": {
+        ".read": "auth!=null",
+        ".write": "root.child('users/'+auth.uid+'/role').val()==='admin'"
+      },
+      "dailyReports": {
+        "$uid": {
+          ".read": "auth.uid===$uid || root.child('users/'+auth.uid+'/role').val()==='admin'",
+          ".write": "auth.uid===$uid || root.child('users/'+auth.uid+'/role').val()==='admin'"
+        }
+      },
+      "monthlyReports": {
+        "$uid": {
+          ".read": "auth.uid===$uid || root.child('users/'+auth.uid+'/role').val()==='admin'",
+          ".write": "auth.uid===$uid || root.child('users/'+auth.uid+'/role').val()==='admin'"
+        }
+      }
+    },
+    "activities": {
+      "$uid": {
+        ".read": "auth.uid===$uid || root.child('users/'+auth.uid+'/role').val()==='admin'",
+        ".write": "auth.uid===$uid || root.child('users/'+auth.uid+'/role').val()==='admin'"
+      }
+    }
+  }
+}
